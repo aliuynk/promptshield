@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Policy — PromptShield: Local AI Privacy &amp; PII Masker</title>
+  <style>
+    :root {
+      --bg-l: #f8fafc; --bg-d: #0b1120;
+      --card-l: #ffffff; --card-d: #131c31;
+      --fg-l: #0f172a; --fg-d: #f1f5f9;
+      --muted-l: #475569; --muted-d: #94a3b8;
+      --border-l: #cbd5e1; --border-d: #283548;
+      --accent-l: #0f766e; --accent-d: #2dd4bf;
+      --bg: var(--bg-l); --card: var(--card-l); --fg: var(--fg-l); --muted: var(--muted-l); --border: var(--border-l); --accent: var(--accent-l);
+      @media (prefers-color-scheme: dark) {
+        --bg: var(--bg-d); --card: var(--card-d); --fg: var(--fg-d); --muted: var(--muted-d); --border: var(--border-d); --accent: var(--accent-d);
+      }
+      @supports (color: light-dark(white, black)) {
+        --bg: light-dark(var(--bg-l), var(--bg-d));
+        --card: light-dark(var(--card-l), var(--card-d));
+        --fg: light-dark(var(--fg-l), var(--fg-d));
+        --muted: light-dark(var(--muted-l), var(--muted-d));
+        --border: light-dark(var(--border-l), var(--border-d));
+        --accent: light-dark(var(--accent-l), var(--accent-d));
+      }
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0; padding: 40px 20px; background: var(--bg); color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 760px; margin: 0 auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 16px; padding: 36px 40px;
+    }
+    h1 { margin-top: 0; font-size: 28px; }
+    h2 { margin-top: 28px; font-size: 19px; color: var(--accent); }
+    p, li { font-size: 15px; }
+    .meta { color: var(--muted); font-size: 14px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy for PromptShield: Local AI Privacy &amp; PII Masker</h1>
+    <p class="meta">Last updated: November 28, 2026</p>
+
+    <p>
+      <strong>PromptShield: Local AI Privacy &amp; PII Masker</strong> ("PromptShield", "the Extension") is built on a strict local-first architecture. Your prompts, documents, detected sensitive entities, and placeholder mappings never leave your browser.
+    </p>
+
+    <h2>1. What Data Is Processed Locally (Never Transmitted Off-Device)</h2>
+    <ul>
+      <li><strong>Prompt &amp; Clipboard Text Inspection:</strong> When you paste text into a supported AI chat input box or into the PromptShield Scrub Pad, the text is inspected strictly in local browser memory to replace sensitive items (such as names, emails, phone numbers, IBANs, payment cards, ID numbers, and API keys) with placeholders like <code>[EMAIL_1]</code>.</li>
+      <li><strong>Local Placeholder Vault &amp; Preferences:</strong> Placeholder-to-original mappings, detection category toggles, custom dictionary words, and your daily free-tier usage counter are stored exclusively on your device using Chrome's local storage (<code>chrome.storage.local</code>). We do <strong>not</strong> use <code>chrome.storage.sync</code>, and we operate zero backend servers that receive your text or vault mappings.</li>
+    </ul>
+
+    <h2>2. Optional Pro License Verification (Only Network Request)</h2>
+    <p>
+      PromptShield makes zero network requests during normal daily usage. The <strong>only</strong> external network request occurs if you voluntarily enter a purchased Pro license key in the "Pro License" tab and click "Activate":
+    </p>
+    <ul>
+      <li>The Extension sends only the <code>product_id</code> and your entered <code>license_key</code> over HTTPS to Gumroad's official License Verification API (<code>https://api.gumroad.com/v2/licenses/verify</code>) to verify purchase validity.</li>
+      <li>Upon successful verification, your local license activation status (<code>isPro</code>, license key, purchase email returned by Gumroad, and activation timestamp) is saved locally on your device in <code>chrome.storage.local</code>.</li>
+      <li>Gumroad's handling of purchase and license verification requests is governed by the <a href="https://gumroad.com/privacy" rel="noopener noreferrer" target="_blank">Gumroad Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>3. No Analytics, Tracking, or Data Sharing</h2>
+    <ul>
+      <li>PromptShield contains <strong>no</strong> analytics scripts, telemetry, crash reporters, advertising SDKs, or tracking pixels.</li>
+      <li>We do <strong>not</strong> collect browsing history.</li>
+      <li>We do <strong>not</strong> sell, rent, or transfer user data to any third parties.</li>
+      <li>We do <strong>not</strong> use any user data for advertising, profiling, creditworthiness, or lending purposes.</li>
+    </ul>
+
+    <h2>4. Data Retention and User Deletion Controls</h2>
+    <p>
+      All placeholder mappings and settings remain solely on your computer until you clear them. You can permanently erase your local placeholder vault at any time with one click using the <strong>"Clear Vault"</strong> button inside the PromptShield popup, or remove all stored extension data by uninstalling PromptShield from Chrome.
+    </p>
+
+    <h2>5. Chrome Web Store Limited Use Disclosure</h2>
+    <p>
+      PromptShield's use of information received from Chrome APIs adheres strictly to the Chrome Web Store User Data Policy, including the Limited Use requirements.
+    </p>
+
+    <h2>6. Changes to This Policy</h2>
+    <p>
+      If we update this Privacy Policy, we will revise the "Last updated" date at the top of this page before releasing any corresponding extension update.
+    </p>
+
+    <h2>7. Contact</h2>
+    <p>
+      For privacy questions or support inquiries, contact: <a href="mailto:ali.uyanik6@gmail.com">ali.uyanik6@gmail.com</a>
+    </p>
+  </main>
+</body>
+</html>

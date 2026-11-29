@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>PromptShield — Free Local AI Prompt PII Masker &amp; Chrome Extension</title>
+  <meta name="description" content="Mask client names, emails, IBANs, credit cards, SSNs, and API keys locally in your browser before pasting into ChatGPT, Claude, or Gemini. Try the free live scrubber.">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0b1120; --surface: #131c31; --fg: #f8fafc; --muted: #94a3b8; --accent: #2dd4bf; --border: #283548;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; line-height: 1.6; padding: 48px 20px; }
+    .wrap { max-width: 880px; margin: 0 auto; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 999px; background: rgba(45,212,191,0.15); color: var(--accent); font-size: 12.5px; font-weight: 700; }
+    h1 { font-size: 40px; line-height: 1.15; margin: 14px 0; }
+    p.lead { font-size: 18px; color: var(--muted); max-width: 680px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 34px; }
+    .btn { display: inline-block; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 15px; border: none; cursor: pointer; }
+    .btn-primary { background: var(--accent); color: #042f2e; }
+    .btn-gold { background: linear-gradient(135deg, #f59e0b, #fbbf24); color: #0f172a; }
+    .btn-outline { border: 1px solid var(--border); color: var(--fg); background: var(--surface); }
+    .demo-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 32px; }
+    textarea { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #070c18; color: var(--fg); padding: 12px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; margin-top: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .card h2 { margin-top: 0; font-size: 17px; color: var(--accent); }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    footer a { color: var(--accent); }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PromptShield: Local AI Privacy & PII Masker",
+  "operatingSystem": "Chrome",
+  "applicationCategory": "SecurityApplication",
+  "url": "https://aliuynk.github.io/promptshield/",
+  "offers": {
+    "@type": "Offer",
+    "price": "14.00",
+    "priceCurrency": "USD",
+    "url": "https://tomris.gumroad.com/l/jctrzd"
+  }
+}
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">🛡️ 100% LOCAL IN-BROWSER PRIVACY</span>
+    <h1>PromptShield: Mask Client Secrets Before Pasting Into AI Chats</h1>
+    <p class="lead">
+      Automatically replaces names, emails, phones, IBANs, payment cards, tax IDs, and API keys with reversible placeholders like <code>[EMAIL_1]</code> and <code>[IBAN_1]</code> locally in Chrome — and restores real values in AI responses with 1 click.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/promptshield-local-ai-pri/nhhlmedjdfjkddbdhdhbmdnkhckgnmli" target="_blank" rel="noopener noreferrer">Add to Chrome — Free (Chrome Web Store)</a>
+      <a class="btn btn-gold" href="https://tomris.gumroad.com/l/jctrzd" target="_blank" rel="noopener noreferrer">Get Lifetime Pro License — $14</a>
+      <a class="btn btn-outline" href="./privacy.html">Privacy Policy</a>
+    </div>
+
+    <section class="demo-box">
+      <h2 style="margin:0 0 6px;font-size:19px">Try Free Offline Prompt Scrubber Right Here (100% In-Browser)</h2>
+      <p style="margin:0;color:var(--muted);font-size:14px">Paste a sample email, contract clause, or .env config — nothing leaves your browser:</p>
+      <textarea id="demoIn" rows="4">Dear Dr. Lukas Meyer, please wire settlement for Northstar Legal GmbH to DE89 3704 0044 0532 0130 00, email confirmation to lukas@northstar.de, and rotate key sk-proj-9876543210abcdefghijklmno.</textarea>
+      <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap">
+        <button type="button" id="demoMaskBtn" class="btn btn-primary">Mask Sensitive Data</button>
+        <button type="button" id="demoUnmaskBtn" class="btn btn-outline">Restore Original Values</button>
+      </div>
+      <textarea id="demoOut" rows="4" readonly placeholder="Masked prompt appears here..."></textarea>
+    </section>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Zero Cloud Servers</h2>
+        <p>Every character is processed locally on your device. Sensitive text and placeholder mappings never leave your computer.</p>
+      </div>
+      <div class="card">
+        <h2>Checksum-Verified Detection</h2>
+        <p>Validates MOD-97 IBANs, Luhn payment cards, SSNs, national IDs, private keys, JWTs, and database URIs in milliseconds.</p>
+      </div>
+      <div class="card">
+        <h2>1-Click Response Unmasking</h2>
+        <p>AI works with clean, consistent placeholders while you restore real client names and figures back into the reply instantly.</p>
+      </div>
+    </div>
+    <footer>
+      <span>Also by our studio: <a href="https://aliuynk.github.io/accessiaudit/">AccessiAudit — WCAG 2.2 &amp; EAA White-Label Auditor</a> • Support: <a href="mailto:ali.uyanik6@gmail.com">ali.uyanik6@gmail.com</a></span>
+      <a href="./privacy.html">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const vault = {};
+      document.getElementById('demoMaskBtn').addEventListener('click', () => {
+        let txt = document.getElementById('demoIn').value;
+        let idx = 1;
+        const rules = [
+          [/\bsk-[A-Za-z0-9_-]{18,}\b/g, 'SECRET'],
+          [/\b[A-Z]{2}\d{2}(?:[\s-]?[A-Z0-9]{4}){3,6}(?:[\s-]?[A-Z0-9]{1,4})?\b/g, 'IBAN'],
+          [/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,15}\b/g, 'EMAIL'],
+          [/\b(?:[A-Z][A-Za-z0-9&.-]+[ \t]+){1,3}(?:GmbH|Inc\.|LLC|Ltd\.|Corp\.)/g, 'COMPANY'],
+          [/(?:Dear[ \t]+(?:Dr\.|Mr\.|Ms\.)[ \t]+)([A-Z][a-z]+[ \t]+[A-Z][a-z]+)/g, 'PERSON']
+        ];
+        for (const [rx, tag] of rules) {
+          txt = txt.replace(rx, (full, g1) => {
+            const target = g1 || full;
+            const tok = `[${tag}_${idx++}]`;
+            vault[tok] = target;
+            return g1 ? full.replace(g1, tok) : tok;
+          });
+        }
+        document.getElementById('demoOut').value = txt;
+      });
+      document.getElementById('demoUnmaskBtn').addEventListener('click', () => {
+        let txt = document.getElementById('demoOut').value || document.getElementById('demoIn').value;
+        txt = txt.replace(/\[[A-Z_]+_\d+\]/g, (m) => vault[m] || m);
+        document.getElementById('demoOut').value = txt;
+      });
+    })();
+  </script>
+</body>
+</html>

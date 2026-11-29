@@ -1,0 +1,4 @@
+# PromptShield
+- Chrome Web Store: https://chromewebstore.google.com/detail/promptshield-local-ai-pri/nhhlmedjdfjkddbdhdhbmdnkhckgnmli
+- Interactive Scrubber: https://aliuynk.github.io/promptshield/
+- Pro ($14): https://tomris.gumroad.com/l/jctrzd
